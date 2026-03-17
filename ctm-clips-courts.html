@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piloter des clips courts pour pages CTM-Blog | CTM</title>
+  <!-- Métadonnées SEO -->
+  <meta name="description" content="Guide de référence pour produire des clips courts intégrés aux pages CTM-Blog : philosophie, méthode, outils, workflow et priorités de production. Synthèse des échanges du 17 mars 2026.">
+  <meta name="keywords" content="CTM, clips courts, vidéo, blog, production, IA, ChatGPT, Veo, intégration, workflow, Club Tiriens Maroc, CL Prépas">
+  <meta name="author" content="CTM - Club Tiriens Maroc">
+  <meta property="og:title" content="Piloter des clips courts pour pages CTM-Blog">
+  <meta property="og:description" content="Guide structuré pour intégrer la vidéo comme levier avancé dans l'écosystème CTM. La paix durable ne se décrète pas. Elle se construit d'abord dans la conscience.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clprepas.com/Blog/ctm-clips-courts/">
+  <meta property="og:image" content="https://clprepas.com/assets/img/ctm-og-image.jpg"> <!-- À remplacer par votre image réelle -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Bootstrap 5.3 et Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Palette CTM : bleu nuit (#0a2f5a) et or (#c9a03d) sur fond clair */
+    body {
+      background-color: #f8f9fa;
+      color: #212529;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .ctm-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid #c9a03d;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+    }
+    .ctm-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2f5a;
+    }
+    .ctm-logo span {
+      color: #c9a03d;
+    }
+    .ctm-logo i {
+      color: #c9a03d;
+    }
+    .ctm-subhead {
+      color: #495057;
+      font-style: italic;
+      border-left: 5px solid #c9a03d;
+      padding-left: 1.2rem;
+      margin: 1.8rem 0;
+      font-size: 1.3rem;
+      background-color: #f1f3f5;
+      padding: 1rem 1.5rem;
+      border-radius: 0 1rem 1rem 0;
+    }
+    h1, h2, h3 {
+      color: #0a2f5a;
+    }
+    h2 {
+      border-bottom: 2px solid #c9a03d;
+      padding-bottom: 0.6rem;
+      margin-top: 2.5rem;
+      font-weight: 600;
+    }
+    h3 {
+      margin-top: 2rem;
+      font-weight: 500;
+    }
+    .blockquote-ctm {
+      background-color: #e9ecef;
+      border-left: 6px solid #c9a03d;
+      padding: 1.2rem 2rem;
+      border-radius: 0 1rem 1rem 0;
+      font-weight: 500;
+      margin: 2rem 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .blockquote-ctm p {
+      margin-bottom: 0.5rem;
+    }
+    .callout {
+      background-color: #fff8e7;
+      border-left: 6px solid #c9a03d;
+      padding: 1.2rem 1.8rem;
+      margin: 2rem 0;
+      border-radius: 0.5rem 1rem 1rem 0.5rem;
+      font-weight: 400;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .table-ctm {
+      border-color: #dee2e6;
+    }
+    .table-ctm thead th {
+      background-color: #0a2f5a;
+      color: white;
+      font-weight: 500;
+      border-bottom: 2px solid #c9a03d;
+    }
+    .table-ctm td, .table-ctm th {
+      vertical-align: middle;
+      padding: 0.75rem;
+    }
+    .code-block {
+      background-color: #1e1e2f;
+      color: #e4e4ef;
+      padding: 1.2rem;
+      border-radius: 0.75rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      border-left: 4px solid #c9a03d;
+      margin: 1.5rem 0;
+    }
+    .code-block code {
+      color: #9cdcfe;
+    }
+    .priority-badge {
+      background-color: #c9a03d;
+      color: #0a2f5a;
+      font-weight: bold;
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+    .footer-ctm {
+      background-color: #0a2f5a;
+      color: #f1f3f5;
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+    }
+    .footer-ctm a {
+      color: #c9a03d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-ctm a:hover {
+      text-decoration: underline;
+      color: #e0b85c;
+    }
+    .anchor-link {
+      text-decoration: none;
+      color: #c9a03d;
+      opacity: 0.5;
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .anchor-link:hover {
+      opacity: 1;
+    }
+    .list-group-flush .list-group-item {
+      background-color: transparent;
+      border-bottom: 1px solid #e9ecef;
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: #e7f0ff;
+      color: #0a2f5a;
+      font-weight: 600;
+    }
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(201,160,61,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête avec logo CTM -->
+  <header class="ctm-header py-3">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+      <div class="ctm-logo">
+        <i class="fas fa-brain me-2"></i>CTM<span>|CL Prépa</span>
+      </div>
+      <div class="text-muted small">
+        <i class="far fa-calendar-alt me-1"></i>17 mars 2026 • Guide de référence
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+    <!-- Titre principal et citation -->
+    <h1 class="display-4 fw-bold">Piloter des clips courts <br><span class="text-secondary" style="color: #0a2f5a !important;">pour pages CTM-Blog</span></h1>
+    <div class="ctm-subhead">
+      <i class="fas fa-quote-left me-2" style="color: #c9a03d;"></i>La paix durable ne se décrète pas. Elle se construit d'abord dans la conscience.
+    </div>
+    <p class="lead">Philosophie, méthode, outils, workflow et priorités de production — Synthèse structurée des échanges du 17 mars 2026.</p>
+
+    <!-- Encart "ordre juste" -->
+    <div class="blockquote-ctm">
+      <p class="mb-2"><strong>Vous avez choisi l'ordre juste.</strong> Le sens d'abord. La structure ensuite. La vidéo comme levier avancé.</p>
+      <p class="mb-0"><em>La vidéo n'est pas le point de départ. Elle devient puissante quand la page sait déjà ce qu'elle veut transmettre.</em></p>
+    </div>
+
+    <!-- Base documentaire exploitée -->
+    <p class="text-muted small"><i class="fas fa-file-alt me-1"></i>Base documentaire exploitée : Clips courts pour pages ctm-blog.docx • Tableau opérationnel CTM — 10 vidéos à produire.docx • TABLEAU prompts vidéos.md</p>
+
+    <!-- SOMMAIRE -->
+    <section class="my-5 p-4 bg-white rounded shadow-sm">
+      <h2><i class="fas fa-list me-2" style="color: #c9a03d;"></i>Sommaire</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <ul class="list-unstyled">
+            <li><a href="#section1" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>1. Pourquoi votre recul est une décision stratégique</a></li>
+            <li><a href="#section2" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>2. Philosophie CTM de la production vidéo</a></li>
+            <li><a href="#section3" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>3. Trois niveaux de maturité</a></li>
+            <li><a href="#section4" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>4. Chaîne de production et rôle des outils</a></li>
+            <li><a href="#section5" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>5. Méthode CTM en 9 étapes</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <ul class="list-unstyled">
+            <li><a href="#section6" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>6. Standards techniques et règles d'intégration</a></li>
+            <li><a href="#section7" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>7. Priorités de départ et plan d'action sur 30 jours</a></li>
+            <li><a href="#section8" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>8. Checklists de pilotage</a></li>
+            <li><a href="#section9" class="text-decoration-none"><i class="fas fa-chevron-right me-2" style="color: #c9a03d; font-size: 0.8rem;"></i>9. Annexes opérationnelles</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. POURQUOI VOTRE RECUL... -->
+    <section id="section1" class="my-5">
+      <h2>1. Pourquoi votre recul est une décision stratégique <a href="#section1" class="anchor-link">#</a></h2>
+      <p>Vous avez raison de ne pas brûler les étapes. Dans votre écosystème, la vidéo ne doit pas remplacer la pensée. Elle doit prolonger une pensée déjà claire, déjà structurée, déjà publiée dans une page cohérente.</p>
+      <ul class="list-group list-group-flush my-3">
+        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Le texte fixe le message central.</li>
+        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>L'infographie clarifie la logique.</li>
+        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>L'image installe l'ambiance et le code visuel.</li>
+        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>La vidéo ajoute du mouvement, de la présence et un meilleur pouvoir d'arrêt.</li>
+        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Cet ordre protège votre énergie et réduit la dispersion.</li>
+      </ul>
+      <div class="callout">
+        <strong><i class="fas fa-lightbulb me-2" style="color: #c9a03d;"></i>Principe directeur :</strong> Un bon clip court ne commence pas par l'outil vidéo. Il commence par une page solide : un titre net, une idée principale, un public identifié, un angle éditorial et un CTA clair.
+      </div>
+    </section>
+
+    <!-- 2. PHILOSOPHIE CTM -->
+    <section id="section2" class="my-5">
+      <h2>2. Philosophie CTM de la production vidéo <a href="#section2" class="anchor-link">#</a></h2>
+      <p>La logique retenue dans les échanges du 17 mars 2026 est nette. Pour CTM, il ne s'agit pas de produire beaucoup de vidéos. Il s'agit de produire peu de vidéos, bien ciblées, bien intégrées et utiles pour la page réelle.</p>
+      <ul>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>Le fond avant le format.</li>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>Une vidéo = une fonction précise dans la page.</li>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>Le texte important reste dans le HTML et non dans la vidéo.</li>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>Une page importante reçoit soit un clip court soit un hero premium.</li>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>La cohérence CTM passe avant l'effet visuel isolé.</li>
+        <li><i class="fas fa-dot-circle me-2" style="color: #c9a03d;"></i>On publie vite sur page réelle puis on corrige à partir du rendu concret.</li>
+      </ul>
+      <div class="blockquote-ctm">
+        <p><strong>Ce que la vidéo doit servir :</strong> Renforcer l'impact d'une page, retenir l'attention dans les 3 premières secondes, donner une identité CTM reconnaissable, transformer une page statique en page vivante et créer une passerelle entre lecture, émotion et action.</p>
+      </div>
+    </section>
+
+    <!-- 3. TROIS NIVEAUX DE MATURITÉ -->
+    <section id="section3" class="my-5">
+      <h2>3. Trois niveaux de maturité <a href="#section3" class="anchor-link">#</a></h2>
+      <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+          <h3 class="h5" style="color: #0a2f5a;">Niveau 1 — Clips courts pour pages blog</h3>
+          <p>C'est le niveau le plus rentable pour commencer. Il demande peu de crédits, peu de temps et peut déjà transformer la perception d'un article.</p>
+          <ul>
+            <li><strong>Durée conseillée :</strong> 6 à 15 secondes.</li>
+            <li><strong>Format principal :</strong> 16:9.</li>
+            <li><strong>Variante utile :</strong> 9:16 pour réseaux ou WhatsApp.</li>
+            <li><strong>Lecture web :</strong> autoplay, muted, loop, playsinline.</li>
+            <li><strong>Cadence de départ :</strong> 1 clip par article important, 2 clips maximum par semaine.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+          <h3 class="h5" style="color: #0a2f5a;">Niveau 2 — Vidéos hero pour pages premium</h3>
+          <p>Ce niveau concerne les pages qui portent l'image CTM : CTM Studio IA, pages de présentation de programme, pages premium de coaching, hubs et pages de conversion.</p>
+          <ul>
+            <li><strong>Durée conseillée :</strong> 12 à 25 secondes.</li>
+            <li><strong>Rôle :</strong> installer une atmosphère, une crédibilité, une modernité et soutenir le titre principal.</li>
+            <li><strong>Rythme conseillé :</strong> 1 vidéo hero premium par mois ou par grand projet.</li>
+            <li><strong>Réserve stratégique :</strong> ne pas généraliser ce format à toutes les pages.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h3 class="h5" style="color: #0a2f5a;">Niveau 3 — Workflow de publication</h3>
+          <p>Le troisième niveau n'est pas un effet. C'est un système. Il stabilise votre méthode de production et évite les pertes de temps dans cPanel, le serveur et l'intégration HTML.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHAÎNE DE PRODUCTION ET RÔLE DES OUTILS -->
+    <section id="section4" class="my-5">
+      <h2>4. Chaîne de production et rôle des outils <a href="#section4" class="anchor-link">#</a></h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-ctm">
+          <thead>
+            <tr><th>Outil</th><th>Rôle principal</th><th>Livrables ou sorties</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ChatGPT Plus</td><td>Cerveau éditorial et stratégique</td><td>Concept, brief, prompt vidéo, titre de page, texte d'accompagnement, CTA, emplacement</td></tr>
+            <tr><td>Google AI Plus / Flow / Veo</td><td>Module tactique de génération vidéo</td><td>Clip d'ouverture, hero premium, variations limitées, rendu vivant</td></tr>
+            <tr><td>clprepas.com</td><td>Espace de publication</td><td>Vidéo .mp4, poster .jpg ou .webp, texte HTML, CTA, lien vers guide ou article</td></tr>
+            <tr><td>Serveur / cPanel</td><td>Organisation technique</td><td>Arborescence propre, fichiers nommés, intégration stable, maintenance simple</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. MÉTHODE CTM EN 9 ÉTAPES -->
+    <section id="section5" class="my-5">
+      <h2>5. Méthode CTM en 9 étapes <a href="#section5" class="anchor-link">#</a></h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-ctm">
+          <thead><tr><th>Étape</th><th>Action décisive</th><th>Sortie attendue</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Décider la fonction de la vidéo</td><td>Clip d'ouverture, clip idée forte, clip CTA, hero premium, annonce ou micro-démo</td></tr>
+            <tr><td>2</td><td>Construire le mini-brief</td><td>Objectif, page cible, public, message central, style visuel</td></tr>
+            <tr><td>3</td><td>Écrire le prompt vidéo</td><td>Version claire, descriptive, cinématographique et courte</td></tr>
+            <tr><td>4</td><td>Générer une première version</td><td>Une seule piste forte. Une seule ambiance. Pas de dispersion.</td></tr>
+            <tr><td>5</td><td>Exporter trois éléments</td><td>Vidéo .mp4, poster .jpg ou .webp, mini-texte d'accompagnement</td></tr>
+            <tr><td>6</td><td>Compresser pour le web</td><td>Poids maîtrisé, fluidité de chargement</td></tr>
+            <tr><td>7</td><td>Organiser le serveur</td><td>Dossier /assets/video/ cohérent par page ou par projet</td></tr>
+            <tr><td>8</td><td>Intégrer dans la page</td><td>Balise &lt;video&gt;, poster, overlay HTML, CTA</td></tr>
+            <tr><td>9</td><td>Vérifier avant publication</td><td>Mobile, vitesse, cadrage, cohérence avec le titre, présence du poster</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. STANDARDS TECHNIQUES -->
+    <section id="section6" class="my-5">
+      <h2>6. Standards techniques et règles d'intégration <a href="#section6" class="anchor-link">#</a></h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-ctm">
+          <tbody>
+            <tr><th>Paramètre</th><th>Recommandation CTM</th></tr>
+            <tr><td>Format vidéo</td><td>MP4</td></tr>
+            <tr><td>Codec</td><td>H.264</td></tr>
+            <tr><td>Résolution clip blog</td><td>1280 × 720</td></tr>
+            <tr><td>Résolution hero premium</td><td>1920 × 1080 si nécessaire</td></tr>
+            <tr><td>Durée idéale</td><td>8 à 18 secondes pour la plupart des usages</td></tr>
+            <tr><td>Poids cible</td><td>2 à 5 Mo pour clip blog • 5 à 10 Mo pour hero premium</td></tr>
+            <tr><td>Lecture web</td><td>autoplay + muted + loop + playsinline</td></tr>
+            <tr><td>Poster</td><td>Toujours ajouter un poster .jpg ou .webp</td></tr>
+            <tr><td>Texte principal</td><td>Le garder dans le HTML plutôt que dans la vidéo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-4">Arborescence de travail conseillée</h3>
+      <div class="code-block">
+        <code>
+/public_html/<br>
+assets/<br>
+video/<br>
+ctm-studio-ia/<br>
+hero-main.mp4<br>
+process-idea-to-publication.mp4<br>
+cta-explore.mp4<br>
+poster.jpg<br>
+poster.webp<br>
+ctm-alliance-soi/<br>
+intro-inner-alignment.mp4<br>
+inner-peace-transition.mp4<br>
+ctm-veille-ia/<br>
+intro-watch.mp4<br>
+categories-monitoring.mp4
+        </code>
+      </div>
+
+      <h3 class="mt-4">Gabarit HTML simple</h3>
+      <p><strong>Pour un clip blog</strong></p>
+      <div class="code-block">
+        <code>
+&lt;video autoplay muted loop playsinline preload="metadata" poster="/assets/video/ctm-veille-ia/poster.jpg" class="ctm-video-blog"&gt;<br>
+&lt;source src="/assets/video/ctm-veille-ia/intro-watch.mp4" type="video/mp4"&gt;<br>
+&lt;/video&gt;
+        </code>
+      </div>
+      <p><strong>Pour un hero premium</strong></p>
+      <div class="code-block">
+        <code>
+&lt;section class="ctm-hero-video"&gt;<br>
+&lt;video autoplay muted loop playsinline preload="metadata" poster="/assets/video/ctm-studio-ia/poster.jpg" class="ctm-hero-bg"&gt;<br>
+&lt;source src="/assets/video/ctm-studio-ia/hero-main.mp4" type="video/mp4"&gt;<br>
+&lt;/video&gt;<br>
+&lt;div class="ctm-hero-overlay"&gt;<br>
+&lt;h1&gt;CTM Studio IA&lt;/h1&gt;<br>
+&lt;p&gt;Communication éditoriale et visuelle assistée par IA&lt;/p&gt;<br>
+&lt;/div&gt;<br>
+&lt;/section&gt;
+        </code>
+      </div>
+    </section>
+
+    <!-- 7. PRIORITÉS ET PLAN 30 JOURS -->
+    <section id="section7" class="my-5">
+      <h2>7. Priorités de départ et plan d'action sur 30 jours <a href="#section7" class="anchor-link">#</a></h2>
+      <div class="callout">
+        <strong><i class="fas fa-rocket me-2"></i>Lot de départ recommandé :</strong> Commencer par trois vidéos seulement : #1 CTM Studio IA hero, #4 Alliance avec soi intro, #6 Veille IA intro. Ce trio couvre votre axe marque, votre axe profondeur humaine et votre axe veille stratégique IA.
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered table-ctm">
+          <thead><tr><th>Priorité</th><th>Vidéo</th><th>Page</th><th>But</th><th>Pourquoi commencer ici</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>#1</td><td>/blog/ctm-studio-ia/</td><td>Installer l'identité de CTM Studio IA</td><td>Page centrale pour l'image de marque</td></tr>
+            <tr><td>1</td><td>#4</td><td>/blog/ctm-alliance-soi/</td><td>Ouvrir un article profond par un signal de recentrage</td><td>Axe humain et intérieur</td></tr>
+            <tr><td>1</td><td>#6</td><td>/blog/ctm-veille-ia/</td><td>Donner une impression de veille stratégique et de hauteur</td><td>Axe IA et intelligence éditoriale</td></tr>
+            <tr><td>2</td><td>#2 / #5 / #8</td><td>Pages ciblées</td><td>Renforcer le système</td><td>À lancer après les premières intégrations</td></tr>
+            <tr><td>3</td><td>#3 / #7 / #9 / #10</td><td>Pages ciblées</td><td>Étendre le catalogue</td><td>À produire après validation du flux</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-4">Plan d'action sur 30 jours</h3>
+      <ul class="list-group">
+        <li class="list-group-item"><i class="fas fa-calendar-week me-2" style="color: #c9a03d;"></i><strong>Semaine 1 :</strong> définir 5 pages prioritaires, écrire 5 mini-briefs, produire 2 clips blog.</li>
+        <li class="list-group-item"><i class="fas fa-calendar-week me-2" style="color: #c9a03d;"></i><strong>Semaine 2 :</strong> intégrer les 2 clips sur clprepas.com, observer le rendu mobile, produire un 3e clip blog.</li>
+        <li class="list-group-item"><i class="fas fa-calendar-week me-2" style="color: #c9a03d;"></i><strong>Semaine 3 :</strong> préparer 1 hero premium pour CTM Studio IA, tester 2 versions maximum, choisir la meilleure.</li>
+        <li class="list-group-item"><i class="fas fa-calendar-week me-2" style="color: #c9a03d;"></i><strong>Semaine 4 :</strong> publier la vidéo hero, harmoniser posters, CTA, titres et style visuel, documenter la méthode CTM vidéo.</li>
+      </ul>
+    </section>
+
+    <!-- 8. CHECKLISTS DE PILOTAGE -->
+    <section id="section8" class="my-5">
+      <h2>8. Checklists de pilotage <a href="#section8" class="anchor-link">#</a></h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold"><i class="fas fa-pen-to-square me-2"></i>Avant génération</div>
+            <div class="card-body">
+              <ul class="list-unstyled">
+                <li><i class="far fa-square me-2"></i>La page cible est-elle déjà définie ?</li>
+                <li><i class="far fa-square me-2"></i>La fonction du clip est-elle claire ?</li>
+                <li><i class="far fa-square me-2"></i>Le message central tient-il en une phrase ?</li>
+                <li><i class="far fa-square me-2"></i>Le CTA de la page est-il prêt ?</li>
+                <li><i class="far fa-square me-2"></i>Le style visuel est-il cohérent avec la marque CTM ?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-success text-white fw-bold"><i class="fas fa-file-export me-2"></i>Avant export</div>
+            <div class="card-body">
+              <ul class="list-unstyled">
+                <li><i class="far fa-square me-2"></i>Une seule version a-t-elle été retenue ?</li>
+                <li><i class="far fa-square me-2"></i>Le cadrage est propre sur desktop ?</li>
+                <li><i class="far fa-square me-2"></i>Rythme lisible dans les 3 premières secondes ?</li>
+                <li><i class="far fa-square me-2"></i>Le poster a-t-il été généré ?</li>
+                <li><i class="far fa-square me-2"></i>Nom de fichier propre et durable ?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-warning text-dark fw-bold"><i class="fas fa-globe me-2"></i>Avant publication</div>
+            <div class="card-body">
+              <ul class="list-unstyled">
+                <li><i class="far fa-square me-2"></i>Chargement mobile fluide ?</li>
+                <li><i class="far fa-square me-2"></i>Poids raisonnable ?</li>
+                <li><i class="far fa-square me-2"></i>Poster visible si vidéo tarde ?</li>
+                <li><i class="far fa-square me-2"></i>Titre HTML plus fort que la vidéo ?</li>
+                <li><i class="far fa-square me-2"></i>La vidéo sert-elle la page ?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ANNEXES OPÉRATIONNELLES -->
+    <section id="section9" class="my-5">
+      <h2>9. Annexes opérationnelles <a href="#section9" class="anchor-link">#</a></h2>
+      <p>Les annexes ci-dessous reprennent le noyau opérationnel de la journée du 17 mars 2026. Elles transforment le matériau brut en repères directement exploitables.</p>
+
+      <h3 class="mt-4">Annexe A — Mini-brief type à remplir avant chaque vidéo</h3>
+      <div class="card bg-light p-4 border-0">
+        <strong><i class="fas fa-edit me-2"></i>Modèle</strong>
+        <ul class="list-unstyled mt-3">
+          <li><strong>Objectif :</strong> _________________________</li>
+          <li><strong>Page cible :</strong> _________________________</li>
+          <li><strong>Public :</strong> _________________________</li>
+          <li><strong>Message central :</strong> _________________________</li>
+          <li><strong>Style visuel :</strong> _________________________</li>
+          <li><strong>Durée :</strong> _________________________</li>
+          <li><strong>Emplacement exact dans la page :</strong> _________________________</li>
+          <li><strong>Nom de fichier prévu :</strong> _________________________</li>
+        </ul>
+      </div>
+
+      <h3 class="mt-5">Annexe B — Les 3 premières vidéos à produire</h3>
+      <div class="accordion" id="annexeB">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#video1">
+              Vidéo #1 — Hero premium pour /blog/ctm-studio-ia/
+            </button>
+          </h2>
+          <div id="video1" class="accordion-collapse collapse show" data-bs-parent="#annexeB">
+            <div class="accordion-body">
+              <p><strong>Objectif :</strong> installer l'identité de CTM Studio IA dès l'ouverture.<br>
+              <strong>Durée :</strong> 15 s.<br>
+              <strong>Nom conseillé :</strong> /assets/video/ctm-studio-ia/hero-main.mp4<br>
+              <strong>Placement :</strong> tout en haut de page, en fond du hero principal.</p>
+              <div class="code-block">
+                <code>A premium editorial AI studio at night, elegant dark blue and gold atmosphere, soft cinematic motion, screens with structured writing, visual composition boards, subtle light reflections, refined human-AI collaboration, modern institutional aesthetic, smooth camera movement, clean depth, high-end educational brand feeling, no text, 16:9</code>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#video4">
+              Vidéo #4 — Clip d'ouverture pour /blog/ctm-alliance-soi/
+            </button>
+          </h2>
+          <div id="video4" class="accordion-collapse collapse" data-bs-parent="#annexeB">
+            <div class="accordion-body">
+              <p><strong>Objectif :</strong> installer un ton intérieur de calme, de conscience et de recentrage.<br>
+              <strong>Durée :</strong> 12 s.<br>
+              <strong>Nom conseillé :</strong> /assets/video/ctm-alliance-soi/intro-inner-alignment.mp4<br>
+              <strong>Placement :</strong> sous le titre principal, avant le premier paragraphe.</p>
+              <div class="code-block">
+                <code>A contemplative premium scene about inner alignment, calm light, subtle breathing rhythm, soft golden glow over deep blue background, human silhouette in quiet reflection, peaceful and dignified atmosphere, spiritual but sober, cinematic motion, no text, 16:9</code>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#video6">
+              Vidéo #6 — Clip d'ouverture pour /blog/ctm-veille-ia/
+            </button>
+          </h2>
+          <div id="video6" class="accordion-collapse collapse" data-bs-parent="#annexeB">
+            <div class="accordion-body">
+              <p><strong>Objectif :</strong> donner une impression de veille stratégique et de hauteur.<br>
+              <strong>Durée :</strong> 10 s.<br>
+              <strong>Nom conseillé :</strong> /assets/video/ctm-veille-ia/intro-watch.mp4<br>
+              <strong>Placement :</strong> sous le hero de page, avant la section d'introduction ou le résumé du dossier.</p>
+              <div class="code-block">
+                <code>A premium AI watch and intelligence scene, elegant dashboards, notebooks, research screens, soft moving highlights, dark blue and gold editorial palette, calm strategic atmosphere, modern knowledge work, cinematic realism, no text, 16:9</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="mt-5">Annexe C — Catalogue synthétique des 10 vidéos</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered table-ctm">
+          <thead><tr><th>#</th><th>Page</th><th>Type</th><th>Durée</th><th>Objectif</th><th>Priorité</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>/blog/ctm-studio-ia/</td><td>Hero premium</td><td>15 s</td><td>Installer l'identité CTM Studio IA</td><td>P1</td></tr>
+            <tr><td>2</td><td>/blog/ctm-studio-ia/</td><td>Clip blog</td><td>10 s</td><td>Montrer idée → structure → production → publication</td><td>P2</td></tr>
+            <tr><td>3</td><td>/blog/ctm-studio-ia/</td><td>Clip CTA</td><td>8 s</td><td>Pousser à explorer la page ou rejoindre l'univers CTM</td><td>P3</td></tr>
+            <tr><td>4</td><td>/blog/ctm-alliance-soi/</td><td>Clip d'ouverture</td><td>12 s</td><td>Installer calme, conscience, recentrage</td><td>P1</td></tr>
+            <tr><td>5</td><td>/blog/ctm-alliance-soi/</td><td>Clip idée forte</td><td>10 s</td><td>Passer de la guerre intérieure à la paix intérieure</td><td>P2</td></tr>
+            <tr><td>6</td><td>/blog/ctm-veille-ia/</td><td>Clip d'ouverture</td><td>10 s</td><td>Donner une impression de veille stratégique</td><td>P1</td></tr>
+            <tr><td>7</td><td>/blog/ctm-veille-ia/</td><td>Clip section</td><td>12 s</td><td>Illustrer modèles, outils, agents, pédagogie et business</td><td>P3</td></tr>
+            <tr><td>8</td><td>/se-faire-confiance/</td><td>Hero pédagogique</td><td>14 s</td><td>Donner présence humaine, confiance, progression</td><td>P2</td></tr>
+            <tr><td>9</td><td>/blog/</td><td>Bandeau vidéo</td><td>8 s</td><td>Donner une identité vivante à l'entrée du blog</td><td>P3</td></tr>
+            <tr><td>10</td><td>Page premium CTM</td><td>Hero visionnaire</td><td>18 s</td><td>Montrer la transformation d'une idée en actif de valeur</td><td>P3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="text-muted text-center mt-5"><i class="fas fa-file-powerpoint me-1"></i>Document de travail conçu pour l'écosystème CTM / CL Prépas / clprepas.com</p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-ctm">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p><i class="fas fa-copyright me-2"></i>CTM — Club Tiriens Maroc | CL Prépas</p>
+          <p class="small">Tous droits réservés — 2026</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="https://clprepas.com" class="me-3"><i class="fas fa-home me-1"></i>Accueil</a>
+          <a href="https://clprepas.com/blog" class="me-3"><i class="fas fa-blog me-1"></i>Blog</a>
+          <a href="https://clprepas.com/contact"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
